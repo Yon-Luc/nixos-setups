@@ -61,6 +61,7 @@
           echo "  examples:" >&2
           echo "    ncache-profile recover-generic" >&2
           echo "    ncache-profile recover-nvidia" >&2
+          echo "    ncache-profile recover-nvidia-legacy" >&2
           echo "    ncache-profile recover-qemu" >&2
           exit 2
         fi

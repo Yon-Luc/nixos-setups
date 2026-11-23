@@ -15,6 +15,7 @@
       nbo = "sudo nixos-rebuild boot --flake ~/nixos-setups#$(hostname)";
       nt = "sudo nixos-rebuild test --flake ~/nixos-setups#$(hostname)";
       nb = "sudo nixos-rebuild build --flake ~/nixos-setups#$(hostname)";
+      nfu = "cd ~/nixos-setups && nix flake update";
     };
 
     environment.systemPackages = with pkgs; [

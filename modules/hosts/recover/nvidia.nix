@@ -1,6 +1,6 @@
 {self, inputs, ...}: {
-  # Same portable base with proprietary NVIDIA (open module).
-  # Use when the target needs the NVIDIA stack and modesetting/nouveau is not enough.
+  # Same portable base with proprietary NVIDIA (open kernel module).
+  # Turing and newer, including RTX 20–50. Maxwell/Pascal use recover-nvidia-legacy.
   flake.nixosModules.recoverNvidiaConfiguration = {...}: {
     imports = [self.nixosModules.recoverBase];
 

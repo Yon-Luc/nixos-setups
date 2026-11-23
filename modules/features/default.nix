@@ -17,6 +17,7 @@
         gh
         vim
         tree
+        fluxer-canary-bin
         jq
         curl
         kdePackages.dolphin

@@ -41,6 +41,9 @@
     boot.kernelModules = ["kvm-amd" "kvm-intel"];
 
     hardware.enableRedistributableFirmware = true;
+    # Non-redistributable blobs (some Broadcom wifi) so a random laptop can
+    # come up offline. allowUnfree comes from settingsDefault.
+    hardware.enableAllFirmware = true;
     hardware.cpu.amd.updateMicrocode = lib.mkDefault true;
     hardware.cpu.intel.updateMicrocode = lib.mkDefault true;
 
@@ -93,6 +96,7 @@
     # After install: nixos-generate-config --show-hardware-config and fold into a real host.
     environment.etc."recover-profile-readme".text = ''
       Portable recovery profile. Partition with LABEL=nixos + LABEL=boot (see RECOVER.md).
+      which-recover-profile on the recovery USB picks recover-generic, recover-nvidia, or recover-nvidia-legacy.
       On first boot, prefer this only as a bridge: collect lspci/lsblk and create a real host config.
     '';
 

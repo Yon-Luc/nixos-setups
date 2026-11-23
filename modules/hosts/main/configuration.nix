@@ -26,6 +26,7 @@
       linkConfig.Advertise = ["1000baseT-full"];
       linkConfig.AutoNegotiation = false;
     };
+    networking.enableIPv6 = false;
 
     boot.kernelParams = ["amdgpu.audio=1"];
 
@@ -79,6 +80,8 @@
     hardware.graphics = {
       enable = true;
     };
+
+    services.atd.enable = true;
 
     hardware.nvidia = {
       modesetting.enable = true;
