@@ -12,10 +12,12 @@
       self.nixosModules.homelabCache
       self.nixosModules.maestro-studio
       self.nixosModules.hex
+      self.nixosModules.grok-bot
     ];
 
     programs.maestro-studio.enable = true;
     programs.hex.enable = true;
+    programs.grok-bot.enable = true;
 
     boot.loader.systemd-boot.enable = true;
     boot.loader.efi.canTouchEfiVariables = true;
