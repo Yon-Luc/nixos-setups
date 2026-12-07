@@ -126,6 +126,20 @@
               -e 's/^Icon=.*/Icon=grok-bot/' \
               "$out/share/applications/grok-bot.desktop"
 
+            # Second launcher shares the binary but not the profile.
+            # No MimeType: sand:// and grokbot:// stay on grok-bot.desktop.
+            sed \
+              -e 's|^Name=.*|Name=Grok Bot 2|' \
+              -e "s|^Exec=.*|Exec=$out/bin/grok-bot-2 %U|" \
+              -e 's/^Icon=.*/Icon=grok-bot/' \
+              -e 's|^StartupWMClass=.*|StartupWMClass=grok-bot-2|' \
+              -e '/^MimeType=/d' \
+              "$out/share/applications/grok-bot.desktop" \
+              > "$out/share/applications/grok-bot-2.desktop"
+            if ! grep -q '^StartupWMClass=' "$out/share/applications/grok-bot-2.desktop"; then
+              echo 'StartupWMClass=grok-bot-2' >> "$out/share/applications/grok-bot-2.desktop"
+            fi
+
             runHook postInstall
           '';
 
@@ -149,6 +163,17 @@
               --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
 
             ln -s "$out/bin/grok-bot" "$out/bin/sand"
+
+            # --set-default CHROME_DESKTOP on grok-bot keeps this value.
+            # SAND_USER_DATA_DIR is applied before the single-instance lock,
+            # and agent data lands in "<dir>/sand-data" instead of ~/.grokbot.
+            printf '%s\n' \
+              '#!${pkgs.runtimeShell}' \
+              'export SAND_USER_DATA_DIR="''${XDG_CONFIG_HOME:-$HOME/.config}/Grok Bot 2"' \
+              'export CHROME_DESKTOP=grok-bot-2.desktop' \
+              "exec $out/bin/grok-bot \"\$@\"" \
+              > "$out/bin/grok-bot-2"
+            chmod +x "$out/bin/grok-bot-2"
           '';
 
           meta = {

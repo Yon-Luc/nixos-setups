@@ -16,8 +16,19 @@
     ];
 
     programs.maestro-studio.enable = true;
-    programs.hex.enable = true;
+    programs.hex.enable = false;
     programs.grok-bot.enable = true;
+
+    programs.gamescope = {
+      enable = true;
+      capSysNice = true;
+    };
+
+    zramSwap = {
+      enable = true;
+      algorithm = "zstd";
+      memoryPercent = 50;
+    };
 
     boot.loader.systemd-boot.enable = true;
     boot.loader.efi.canTouchEfiVariables = true;
@@ -135,7 +146,7 @@
 
       firewall = {
         allowedUDPPorts = [9];
-        allowedTCPPorts = [24800 8081 19000 19001 19006 22 3000 3306 3307 6379 3010];
+        allowedTCPPorts = [24800 8081 19000 19001 19006 22 3000 3306 3307 6379 3010 5174];
       };
     };
 

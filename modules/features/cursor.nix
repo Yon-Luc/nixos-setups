@@ -138,22 +138,63 @@
       pkgs.writeText "cursor-settings.json"
       (builtins.toJSON cursorSettings);
 
+    # Same binary as Cursor. A separate user-data dir keeps the second
+    # login, cookies, and window state out of ~/.config/Cursor.
+    # Extensions stay in ~/.cursor, where the activation script links them.
+    cursor2 = pkgs.writeShellScriptBin "cursor-2" ''
+      export CHROME_DESKTOP=cursor-2.desktop
+      exec ${lib.getExe pkgs.code-cursor-fhs} \
+        --user-data-dir "''${XDG_CONFIG_HOME:-$HOME/.config}/Cursor 2" \
+        --class cursor-2 \
+        "$@"
+    '';
+
+    # No mimeTypes: cursor:// and file opens stay on the first app.
+    cursor2Desktop = pkgs.makeDesktopItem {
+      name = "cursor-2";
+      desktopName = "Cursor 2";
+      genericName = "Text Editor";
+      comment = "Code Editing. Redefined.";
+      exec = "${lib.getExe cursor2} %F";
+      icon = "cursor";
+      categories = [
+        "Utility"
+        "TextEditor"
+        "Development"
+        "IDE"
+      ];
+      startupNotify = true;
+      startupWMClass = "cursor-2";
+    };
+
     realUsers = lib.filterAttrs (_: user: user.isNormalUser) config.users.users;
   in {
-    environment.systemPackages = with pkgs; [
-      code-cursor-fhs
-      nixd
-      alejandra
+    environment.systemPackages = [
+      pkgs.code-cursor-fhs
+      cursor2
+      cursor2Desktop
+      pkgs.nixd
+      pkgs.alejandra
     ];
 
     system.activationScripts.cursorSettings = {
       text = lib.concatMapStrings (
         user: let
           settingsDir = "${user.home}/.config/Cursor/User";
+          settingsDir2 = "${user.home}/.config/Cursor 2/User";
         in ''
           mkdir -p ${settingsDir}
           cp --no-preserve=mode ${settingsJSON} ${settingsDir}/settings.json
           chown ${user.name} ${settingsDir}/settings.json
+
+          mkdir -p ${lib.escapeShellArg settingsDir2}
+          if [ ! -e ${lib.escapeShellArg "${settingsDir2}/settings.json"} ]; then
+            cp --no-preserve=mode ${settingsJSON} ${lib.escapeShellArg "${settingsDir2}/settings.json"}
+          fi
+          chown ${user.name}: \
+            ${lib.escapeShellArg "${user.home}/.config/Cursor 2"} \
+            ${lib.escapeShellArg settingsDir2} \
+            ${lib.escapeShellArg "${settingsDir2}/settings.json"}
         ''
       ) (lib.attrValues realUsers);
       deps = [];
