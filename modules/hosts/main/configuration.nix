@@ -13,6 +13,7 @@
       self.nixosModules.maestro-studio
       self.nixosModules.hex
       self.nixosModules.grok-bot
+      self.nixosModules.luciole
     ];
 
     programs.maestro-studio.enable = true;

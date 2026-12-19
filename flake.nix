@@ -30,6 +30,9 @@
       url = "github:anomalyco/hex";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Do not follow nixpkgs: the Noctalia cache is keyed to Luciole's own nixpkgs pin.
+    luciole.url = "github:noctalia-dev/luciole";
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake {inherit inputs;} (inputs.import-tree ./modules);

@@ -21,6 +21,7 @@
       self.nixosModules.cursor
       self.nixosModules.moonlight
       self.nixosModules.nixRemoteBuilders
+      self.nixosModules.luciole
     ];
 
     networking.hosts."main" = ["100.110.35.84"];

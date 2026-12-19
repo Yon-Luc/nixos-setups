@@ -27,6 +27,8 @@
       kdePackages.kwallet
       kdePackages.kwallet-pam
       kdePackages.kwalletmanager
+      # JACK clients: `pw-jack <app>`. Do not set services.pipewire.jack.enable.
+      pipewire.jack
     ];
 
     security.pam.services.sddm.kwallet.enable = true;
@@ -58,7 +60,6 @@
         alsa.enable = true;
         alsa.support32Bit = true;
         pulse.enable = true;
-        jack.enable = true;
       };
     };
 

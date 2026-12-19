@@ -3,6 +3,7 @@
     imports = [
       self.nixosModules.alienHardware
       self.nixosModules.niri
+      self.nixosModules.luciole
     ];
 
     # Bootloader.

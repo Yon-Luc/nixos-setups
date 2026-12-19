@@ -7,10 +7,10 @@
   }: {
     packages.ankama = let
       pname = "ankama-launcher";
-      version = "3.14.48";
+      version = "3.14.49";
       src = pkgs.fetchurl {
         url = "https://launcher.cdn.ankama.com/installers/production/Ankama%20Launcher-Setup-x86_64.AppImage";
-        hash = "sha256-6q0kAFXtrnud8rvxN6o6mIiwklzjZYAopf1MlS3ODbU=";
+        hash = "sha256-FBse1Ux9oRgIz3uGJxWRQ309QIXOYiO0/Eo3Byi9wos=";
       };
       appimageContents = pkgs.appimageTools.extract {inherit pname version src;};
       meta = {
