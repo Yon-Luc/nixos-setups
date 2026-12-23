@@ -17,7 +17,6 @@
       self.nixosModules.blood
     ];
 
-    programs.blood.enable = true;
     programs.maestro-studio.enable = true;
     programs.hex.enable = false;
     programs.grok-bot.enable = true;
